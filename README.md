@@ -15,8 +15,8 @@ Aplikasi internal berbasis Laravel 12, Blade, MySQL, AdminLTE 4 / Bootstrap 5, d
 - **Master jenis lokasi:** Administrator dapat menambah atau mengubah jenis seperti Gudang, Truk, dan Lemari dari halaman **Lokasi & jenis**.
 - **Master lokasi:** Setiap lokasi memiliki nama, jenis, status aktif, dan alur. Contoh: Gudang A, Gudang B, Truk 01, Lemari Peralatan. Jumlah lokasi tidak dibatasi dua. Gudang A dan B dibuat otomatis saat migrasi; barang lama dipetakan ke lokasi tersebut.
 - **Master barang:** Buat kode, nama, satuan, dan keterangan satu kali. Barang yang sama dapat ditempatkan di banyak lokasi dengan SKU identik; jumlah, batas minimum, dan status aktif tetap terpisah per lokasi.
-- **Pinjam kembali:** pemohon mengajukan alat → petugas menyetujui / menolak → petugas mencatat serah terima → petugas mencatat pengembalian. Unit tersedia dihitung dari total unit dikurangi pinjaman yang sedang berjalan.
-- **Permintaan stok:** pemohon mengajukan barang → petugas menyetujui / menolak → petugas mencatat pengeluaran. Stok berkurang saat pengeluaran, dan setiap perubahan stok tercatat dalam mutasi.
+- **Pinjam kembali:** pemohon mengajukan alat -> petugas menyetujui / menolak -> petugas mencatat serah terima -> petugas mencatat pengembalian. Unit tersedia dihitung dari total unit dikurangi pinjaman yang sedang berjalan.
+- **Permintaan stok:** pemohon mengajukan barang -> petugas menyetujui / menolak -> petugas mencatat pengeluaran. Stok berkurang saat pengeluaran, dan setiap perubahan stok tercatat dalam mutasi.
 - **Pengecekan rutin:** satu barcode pada lokasi (misalnya truk) membuka seluruh daftar peralatan. Petugas mengisi jumlah ditemukan, kondisi, serta catatan untuk setiap alat. Hasil setiap pemeriksaan tersimpan sebagai transaksi; jumlah standar tidak berubah.
 - **Akses:** Administrator mengelola akun, role, dan izin dari halaman **Role & akses**. Role bawaan adalah Administrator, Petugas Gudang A, Petugas Gudang B, Petugas Pemeriksaan, dan Pemohon.
 

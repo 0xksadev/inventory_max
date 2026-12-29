@@ -32,9 +32,9 @@ Nama role bawaan merupakan contoh penugasan. Administrator dapat membuat role la
 
 ## 3. Mendaftarkan barang dan mencetak label
 
-1. Buka **Master barang** → **Tambah master**. Isi **Kode barang (SKU)**, nama, satuan, dan keterangan bila perlu. SKU unik di master dan boleh berisi huruf, angka, titik, garis bawah, garis miring, atau tanda hubung.
-2. Buka nama lokasi di katalog → **Tempatkan barang** → pilih master barang. Master yang sama dapat dipilih di Fire Truck A dan B maupun Gudang A dan B. Satu master hanya boleh ditempatkan sekali pada lokasi yang sama.
-3. Untuk lokasi **pinjam kembali**, isi **Jumlah total alat**. Untuk lokasi **pengecekan**, isi **Jumlah standar** yang seharusnya ada di lokasi. Untuk lokasi **permintaan stok**, pengguna yang memiliki izin `items.manage` dan `stock.adjust` dapat mengisi **Stok awal** saat menempatkan barang. Isi **Catatan stok awal** bila perlu; jika kosong, mutasi diberi catatan “Stok awal”. Pengguna tanpa izin `stock.adjust` dapat menempatkan barang dengan stok awal 0.
+1. Buka **Master barang** -> **Tambah master**. Isi **Kode barang (SKU)**, nama, satuan, dan keterangan bila perlu. SKU unik di master dan boleh berisi huruf, angka, titik, garis bawah, garis miring, atau tanda hubung.
+2. Buka nama lokasi di katalog -> **Tempatkan barang** -> pilih master barang. Master yang sama dapat dipilih di Fire Truck A dan B maupun Gudang A dan B. Satu master hanya boleh ditempatkan sekali pada lokasi yang sama.
+3. Untuk lokasi **pinjam kembali**, isi **Jumlah total alat**. Untuk lokasi **pengecekan**, isi **Jumlah standar** yang seharusnya ada di lokasi. Untuk lokasi **permintaan stok**, pengguna yang memiliki izin `items.manage` dan `stock.adjust` dapat mengisi **Stok awal** saat menempatkan barang. Isi **Catatan stok awal** bila perlu; jika kosong, mutasi diberi catatan "Stok awal". Pengguna tanpa izin `stock.adjust` dapat menempatkan barang dengan stok awal 0.
 4. Pilih **Tempatkan barang**. Di daftar lokasi, pilih **Ubah** untuk memperbarui jumlah, batas minimum, atau status aktif. Ubah kode, nama, satuan, dan keterangan melalui **Master barang**; perubahan berlaku di semua lokasi. Lokasi barang tidak bisa dipindah lewat formulir ini.
 5. Pilih **Label**, lalu **Cetak label**. Tempel barcode Code 128 pada barang atau rak. Untuk lokasi alur pengecekan, cetak **Barcode lokasi** dari menu **Pengecekan**, lalu tempel satu label pada truk/lemari.
 
@@ -54,8 +54,8 @@ Untuk mengunduh data, buka katalog lokasi mana pun lalu pilih satu tombol **Exce
 
 ## 5. Alur peminjaman alat
 
-1. Pemohon membuka **Peminjaman** → **Ajukan pinjam**. Pilih alat, jumlah, tanggal mulai pakai, rencana kembali, dan keperluan; pilih **Kirim pengajuan**. Satu pengajuan berisi satu jenis alat.
-2. Petugas dengan izin persetujuan membuka **Peminjaman** → **Detail**. Pada status **Diajukan**, pilih **Setujui** atau tulis alasan lalu pilih **Tolak**.
+1. Pemohon membuka **Peminjaman** -> **Ajukan pinjam**. Pilih alat, jumlah, tanggal mulai pakai, rencana kembali, dan keperluan; pilih **Kirim pengajuan**. Satu pengajuan berisi satu jenis alat.
+2. Petugas dengan izin persetujuan membuka **Peminjaman** -> **Detail**. Pada status **Diajukan**, pilih **Setujui** atau tulis alasan lalu pilih **Tolak**.
 3. Pada status **Disetujui**, petugas dengan izin serah terima memilih **Catat alat diserahkan** di halaman detail, atau scan label dan pilih **Serahkan** pada pengajuan yang sesuai. Sistem mengecek kembali unit tersedia saat penyerahan.
 4. Saat alat kembali, petugas membuka detail atau scan lagi, mengisi kondisi/catatan bila ada, kemudian memilih **Catat pengembalian** atau **Terima kembali**. Status menjadi **Dikembalikan** dan unit kembali tersedia.
 
@@ -63,7 +63,7 @@ Daftar **Peminjaman** dapat difilter berdasarkan lokasi dan status. Pengguna tan
 
 ## 6. Alur permintaan barang stok
 
-1. Pemohon membuka **Permintaan** → **Ajukan permintaan**. Pilih barang, jumlah, dan keperluan; pilih **Kirim permintaan**. Satu permintaan berisi satu jenis barang.
+1. Pemohon membuka **Permintaan** -> **Ajukan permintaan**. Pilih barang, jumlah, dan keperluan; pilih **Kirim permintaan**. Satu permintaan berisi satu jenis barang.
 2. Petugas dengan izin persetujuan membuka **Detail**. Pada status **Diajukan**, pilih **Setujui** atau isi alasan lalu **Tolak**.
 3. Pada status **Disetujui**, petugas dengan izin pemenuhan memilih **Catat barang dikeluarkan** di detail, atau scan SKU lalu pilih **Keluarkan barang** pada permintaan yang sesuai.
 4. Saat barang dikeluarkan, saldo stok berkurang dan mutasi terkait permintaan tercatat. Jika stok kurang, pemenuhan ditolak; tambah stok melalui mutasi lalu ulangi pemenuhan.

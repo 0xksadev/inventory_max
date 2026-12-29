@@ -25,7 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         // Di balik proxy Vercel, TLS di-terminate di edge sehingga lambda melihat
         // request sebagai http. Percayai header forwarded (X-Forwarded-Proto)
-        // supaya URL yang digenerate memakai https — tanpa ini aset dimuat
+        // supaya URL yang digenerate memakai https - tanpa ini aset dimuat
         // lewat http:// dan diblokir browser sebagai mixed content.
         $middleware->trustProxies(at: '*');
         $middleware->alias([

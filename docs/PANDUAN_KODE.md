@@ -42,7 +42,7 @@ Untuk skenario contoh, jalankan `php artisan db:seed --class=DemoSeeder` setelah
 | `resources/css/app.css` | Tema dan aturan cetak label. |
 | `tests/Feature/` | Cakupan transaksi, lokasi, scanner, izin, dan rate limit. |
 
-Alur permintaan HTTP: `routes/web.php` → middleware `auth`/`permission`/`throttle` → controller → model atau `InventoryWorkflow` → Blade/redirect. Form Blade memakai CSRF; pembaruan memakai method spoofing `PUT`.
+Alur permintaan HTTP: `routes/web.php` -> middleware `auth`/`permission`/`throttle` -> controller -> model atau `InventoryWorkflow` -> Blade/redirect. Form Blade memakai CSRF; pembaruan memakai method spoofing `PUT`.
 
 ## Model dan data
 
@@ -65,13 +65,13 @@ Migrasi `2026_10_01_000000_create_item_masters.php` membuat satu master untuk se
 
 | Entitas | Transisi sah | Pemeriksaan penting |
 | --- | --- | --- |
-| Pinjaman | `submitted → approved → issued → returned` atau `submitted → rejected` | Penolakan memerlukan alasan. Ketersediaan dicek saat `issue`. |
-| Permintaan stok | `submitted → approved → fulfilled` atau `submitted → rejected` | Penolakan memerlukan alasan. Saldo dicek saat `fulfill`. |
+| Pinjaman | `submitted -> approved -> issued -> returned` atau `submitted -> rejected` | Penolakan memerlukan alasan. Ketersediaan dicek saat `issue`. |
+| Permintaan stok | `submitted -> approved -> fulfilled` atau `submitted -> rejected` | Penolakan memerlukan alasan. Saldo dicek saat `fulfill`. |
 | Pengecekan | Setiap pengiriman menghasilkan `Inspection` baru berstatus `ok` atau `attention` | Semua item aktif wajib tercantum; selisih jumlah atau kerusakan memerlukan catatan per item. |
 
 `InventoryWorkflow` memakai `DB::transaction()` dan `lockForUpdate()` pada transaksi serta item sebelum perubahan. Transisi yang berulang atau melompati status menghasilkan kesalahan validasi. Controller hanya menerima aksi yang dikenal dan memeriksa izin aksi (`loans.approve`, `loans.handover`, `requests.approve`, `requests.fulfill`). Menambah status/aksi baru berarti memperbarui service, controller, tampilan, label status, dan tes secara bersamaan.
 
-Form pengajuan hanya menerima item aktif dari lokasi aktif yang tidak diarsipkan dengan alur yang cocok. Pada pinjaman, `needed_from` tidak boleh sebelum hari ini dan `due_on` tidak boleh sebelum `needed_from`. Penolakan wajib memakai `note`. Form penempatan barang memerlukan `master_item_id` yang belum dipakai pada lokasi tersebut. `Item::creating` menyalin identitas master ke penempatan; `ItemMasterController::update()` menyinkronkan perubahan master ke semua penempatan dalam transaksi. Penempatan item stok dengan saldo awal positif memerlukan `items.manage` dan `stock.adjust`; tanpa `stock.adjust`, hanya saldo awal 0 yang diterima. Catatan kosong pada stok awal menjadi “Stok awal”. Perubahan saldo pada form edit memerlukan `stock.adjust` dan alasan; `ItemController` memanggil `adjustStock()` agar mutasi tetap tercatat dalam transaksi database. Total alat pinjam kembali tidak dapat diturunkan di bawah unit yang masih `issued`. `InspectionWorkflow::record()` mengunci lokasi dan item, mencocokkan seluruh ID item aktif, lalu menyimpan pemeriksaan dan entry dalam satu transaksi. Beberapa pemeriksaan pada hari yang sama diizinkan sebagai catatan terpisah.
+Form pengajuan hanya menerima item aktif dari lokasi aktif yang tidak diarsipkan dengan alur yang cocok. Pada pinjaman, `needed_from` tidak boleh sebelum hari ini dan `due_on` tidak boleh sebelum `needed_from`. Penolakan wajib memakai `note`. Form penempatan barang memerlukan `master_item_id` yang belum dipakai pada lokasi tersebut. `Item::creating` menyalin identitas master ke penempatan; `ItemMasterController::update()` menyinkronkan perubahan master ke semua penempatan dalam transaksi. Penempatan item stok dengan saldo awal positif memerlukan `items.manage` dan `stock.adjust`; tanpa `stock.adjust`, hanya saldo awal 0 yang diterima. Catatan kosong pada stok awal menjadi "Stok awal". Perubahan saldo pada form edit memerlukan `stock.adjust` dan alasan; `ItemController` memanggil `adjustStock()` agar mutasi tetap tercatat dalam transaksi database. Total alat pinjam kembali tidak dapat diturunkan di bawah unit yang masih `issued`. `InspectionWorkflow::record()` mengunci lokasi dan item, mencocokkan seluruh ID item aktif, lalu menyimpan pemeriksaan dan entry dalam satu transaksi. Beberapa pemeriksaan pada hari yang sama diizinkan sebagai catatan terpisah.
 
 ## Hak akses dan pembatasan laju
 

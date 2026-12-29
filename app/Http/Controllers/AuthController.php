@@ -12,7 +12,7 @@ class AuthController extends Controller
     public function show(): Response
     {
         // no-store mencegah browser memulihkan form login lama dari
-        // bfcache (tombol back) dengan token yang sudah tidak cocok → 419.
+        // bfcache (tombol back) dengan token yang sudah tidak cocok -> 419.
         return response()->view('auth.login')
             ->header('Cache-Control', 'no-store, no-cache, must-revalidate');
     }

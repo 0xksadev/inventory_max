@@ -17,7 +17,7 @@
         <div id="camera-reader" class="scanner-reader mt-3" aria-label="Pratinjau kamera atau gambar barcode"></div>
     </div></div></div>
     <div class="col-xl-7">
-        @if($code !== '' && $matches->isEmpty())<div class="surface"><div class="surface-body"><div class="page-eyebrow">KODE TIDAK DITEMUKAN</div><h2 class="h5">Tidak ada barang atau lokasi untuk “{{ $code }}”</h2><p class="text-secondary mb-0">Periksa kode barang atau barcode lokasi, lalu scan ulang.</p></div></div>
+        @if($code !== '' && $matches->isEmpty())<div class="surface"><div class="surface-body"><div class="page-eyebrow">KODE TIDAK DITEMUKAN</div><h2 class="h5">Tidak ada barang atau lokasi untuk "{{ $code }}"</h2><p class="text-secondary mb-0">Periksa kode barang atau barcode lokasi, lalu scan ulang.</p></div></div>
         @elseif($matches->count() > 1 && !$item)
         <div class="surface"><div class="surface-head"><h2>Pilih lokasi barang</h2><span class="badge-status">{{ $matches->count() }} lokasi</span></div><div class="surface-body"><p class="text-secondary">Kode <strong>{{ $code }}</strong> ada di beberapa lokasi. Pilih lokasi sebelum memproses barang.</p><div class="d-grid gap-2">@foreach($matches as $match)<a class="btn btn-outline-primary text-start" href="{{ route('scan.index', ['code' => $code, 'item' => $match->id]) }}">{{ $match->location->name }} · {{ $match->name }} ({{ $match->quantity }} {{ $match->unit }})</a>@endforeach</div></div></div>
         @elseif($item)
