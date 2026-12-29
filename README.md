@@ -1,50 +1,39 @@
 # TanggapEquip
 
-Aplikasi internal berbasis Laravel 12, Blade, MySQL, AdminLTE 4 / Bootstrap 5, dan Spatie Laravel Permission.
+Aplikasi inventaris peralatan untuk internal. Dibuat dengan Laravel 12, Blade, MySQL, AdminLTE 4 (Bootstrap 5) dan Spatie Laravel Permission.
 
-## Dokumentasi
+Fitur utama:
 
-- [Panduan penggunaan](docs/PANDUAN_PENGGUNA.md)
-- [Panduan kode dan pengembangan](docs/PANDUAN_KODE.md)
+- Banyak lokasi (gudang, truk, lemari, dll) dengan jenis lokasi yang bisa diatur admin
+- Master barang dengan SKU, satu barang bisa ditempatkan di beberapa lokasi dengan stok masing-masing
+- Peminjaman alat: pengajuan, persetujuan, serah terima, pengembalian
+- Permintaan stok: pengajuan, persetujuan, pengeluaran barang, semua perubahan stok tercatat di mutasi
+- Pengecekan rutin: scan barcode lokasi (misal truk), isi checklist jumlah dan kondisi tiap alat
+- Scan barcode Code 128 / QR lewat scanner USB, kamera HP/laptop atau upload gambar
+- Cetak label barcode, export Excel per lokasi
+- Role dan izin diatur dari halaman Role & akses
+
+Dokumentasi lengkap ada di folder `docs/`:
+
+- [Panduan pengguna](docs/PANDUAN_PENGGUNA.md)
+- [Panduan kode](docs/PANDUAN_KODE.md)
 - [Use case](docs/USE_CASES.md)
-- [Diagram UML](docs/UML.md)
-- PDF: [Panduan penggunaan](output/pdf/PANDUAN_PENGGUNA.pdf), [Panduan kode](output/pdf/PANDUAN_KODE.pdf), [Use case](output/pdf/USE_CASES.pdf), [UML](output/pdf/UML.pdf), dan [Diagram use case](output/pdf/USE_CASE_UML.pdf).
+- [UML](docs/UML.md)
 
-## Lokasi dan alur
-
-- **Master jenis lokasi:** Administrator dapat menambah atau mengubah jenis seperti Gudang, Truk, dan Lemari dari halaman **Lokasi & jenis**.
-- **Master lokasi:** Setiap lokasi memiliki nama, jenis, status aktif, dan alur. Contoh: Gudang A, Gudang B, Truk 01, Lemari Peralatan. Jumlah lokasi tidak dibatasi dua. Gudang A dan B dibuat otomatis saat migrasi; barang lama dipetakan ke lokasi tersebut.
-- **Master barang:** Buat kode, nama, satuan, dan keterangan satu kali. Barang yang sama dapat ditempatkan di banyak lokasi dengan SKU identik; jumlah, batas minimum, dan status aktif tetap terpisah per lokasi.
-- **Pinjam kembali:** pemohon mengajukan alat -> petugas menyetujui / menolak -> petugas mencatat serah terima -> petugas mencatat pengembalian. Unit tersedia dihitung dari total unit dikurangi pinjaman yang sedang berjalan.
-- **Permintaan stok:** pemohon mengajukan barang -> petugas menyetujui / menolak -> petugas mencatat pengeluaran. Stok berkurang saat pengeluaran, dan setiap perubahan stok tercatat dalam mutasi.
-- **Pengecekan rutin:** satu barcode pada lokasi (misalnya truk) membuka seluruh daftar peralatan. Petugas mengisi jumlah ditemukan, kondisi, serta catatan untuk setiap alat. Hasil setiap pemeriksaan tersimpan sebagai transaksi; jumlah standar tidak berubah.
-- **Akses:** Administrator mengelola akun, role, dan izin dari halaman **Role & akses**. Role bawaan adalah Administrator, Petugas Gudang A, Petugas Gudang B, Petugas Pemeriksaan, dan Pemohon.
-
-Nama jenis dan lokasi dapat diubah. Alur lokasi yang sudah memiliki barang atau riwayat pengecekan dikunci agar transaksi tetap konsisten. Lokasi dapat dinonaktifkan untuk mencegah transaksi baru; riwayat lama tetap dapat dilihat. Kode SKU barang dan barcode lokasi pengecekan harus berbeda.
-
-Administrator dapat memilih **Arsipkan lokasi** untuk menghilangkannya dari katalog, kartu lokasi di ringkasan, scan, dan pilihan pengajuan baru. Barang serta transaksi lama tetap tersimpan; nama lokasi masih dapat terlihat pada aktivitas historis dan transaksi berjalan dapat diselesaikan melalui halaman detailnya. Jenis lokasi dapat diarsipkan setelah semua lokasinya diarsipkan. Keduanya dapat dipulihkan di halaman **Lokasi & jenis**; lokasi yang dipulihkan tetap nonaktif sampai diaktifkan kembali.
-
-## Scan barang dan label
-
-1. Buat **Master barang** dengan SKU unik, lalu pilih **Tempatkan barang** di setiap katalog lokasi yang membutuhkannya. Pada daftar barang, pilih **Label**, lalu cetak dan tempel label barcode Code 128 pada barang atau rak.
-2. Buka **Scan barang**. Scanner USB/Bluetooth yang berfungsi sebagai keyboard dapat mengetik SKU ke kolom kode. Atur scanner agar mengirim tombol **Enter** setelah membaca barcode; jika tidak, tekan **Cari**.
-3. Pada laptop atau HP, tekan **Buka kamera** dan izinkan akses, lalu arahkan kamera ke Code 128 atau QR berisi SKU/kode lokasi. Laptop memakai kamera depan secara otomatis; jika tersedia beberapa kamera, pilih sumber yang tepat. Pilih **Unggah gambar barcode** untuk membaca foto/screenshot PNG, JPG, WebP, atau GIF (maksimal 10 MB). Gambar diproses di browser tanpa dikirim ke server.
-4. Jika SKU ada di beberapa lokasi, pilih lokasi yang hendak diproses. Hasil scan pada lokasi pinjam kembali menampilkan pinjaman yang disetujui untuk **Serahkan** dan pinjaman berjalan untuk **Terima kembali**. Lokasi permintaan stok menampilkan permintaan yang disetujui untuk **Keluarkan barang**, serta form **Masuk / Keluar** langsung dengan jumlah dan alasan.
-5. Untuk alur pengecekan, buat lokasi dengan **Barcode lokasi** (contoh `TRUCK-A`). Cetak label dari menu **Pengecekan**, tempel pada truk, lalu scan. Semua alat aktif di truk muncul dalam satu checklist. Catatan wajib jika jumlah ditemukan tidak sesuai atau kondisi rusak. Pemeriksaan ulang pada hari yang sama tetap tersimpan sebagai transaksi baru.
-
-Akses kamera browser memerlukan **HTTPS** atau `localhost`/`127.0.0.1`, izin browser, serta kamera yang terdeteksi perangkat. Alamat `http://127.0.0.1` hanya berlaku pada komputer yang menjalankan server; untuk HP gunakan alamat server yang dapat dijangkau melalui HTTPS. Unggah gambar dan scanner USB/Bluetooth dapat digunakan tanpa kamera. Halaman scan dibatasi 120 permintaan per menit per pengguna, sedangkan aksi tulis mengikuti batas 30 per menit.
-
-Jika kamera tidak terbuka, halaman menampilkan penyebab umum: perangkat tidak memiliki kamera, izin browser/perangkat ditolak, atau kamera sedang digunakan aplikasi lain. Pilih kamera lain pada daftar bila tersedia. Komputer tanpa webcam tetap dapat memakai unggah gambar atau scanner USB/Bluetooth.
+Versi PDF ada di `output/pdf/`.
 
 ## Persyaratan
 
-PHP 8.2+, Composer, Node.js, npm, dan MySQL 8 atau MariaDB yang kompatibel.
+- PHP 8.2+
+- Composer
+- Node.js dan npm
+- MySQL 8 / MariaDB
 
-## Menjalankan dengan MySQL
+## Instalasi
 
-1. Buat database kosong `inventory_max` di MySQL. Nama dapat diganti.
-2. Salin `.env.example` menjadi `.env`, lalu isi `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD`.
-3. Isi `INITIAL_ADMIN_EMAIL` dan `INITIAL_ADMIN_PASSWORD` dengan akun awal yang Anda pilih. Kata sandi minimal 8 karakter disarankan. Jangan gunakan kata sandi contoh atau memasukkan `.env` ke version control.
+1. Buat database kosong, misalnya `inventory_max`.
+2. Copy `.env.example` ke `.env`, lalu isi konfigurasi `DB_*`.
+3. Isi `INITIAL_ADMIN_EMAIL` dan `INITIAL_ADMIN_PASSWORD` untuk akun admin pertama.
 4. Jalankan:
 
 ```bash
@@ -56,15 +45,19 @@ npm run build
 php artisan serve
 ```
 
-Buka `http://127.0.0.1:8000`. Setelah akun awal dibuat, kosongkan `INITIAL_ADMIN_PASSWORD` di `.env`. Akun berikutnya dibuat lewat **Role & akses**.
+Buka http://127.0.0.1:8000. Setelah akun admin terbuat, kosongkan lagi `INITIAL_ADMIN_PASSWORD` di `.env`.
 
-Untuk pengembangan dengan aset yang diperbarui otomatis, jalankan `npm run dev` pada terminal terpisah. Jalankan `php artisan test` untuk menguji alur dan akses.
+Untuk development pakai `npm run dev` di terminal lain. Test: `php artisan test`.
 
-## Data demo lokal
+## Data demo
 
-Setelah `php artisan migrate --seed`, jalankan `php artisan db:seed --class=DemoSeeder` untuk mengisi contoh lokasi, barang, mutasi stok, peminjaman, permintaan, dan pengecekan truk. Seeder ini hanya berjalan pada `APP_ENV=local` atau `testing`, tidak menghapus data yang ada, dan aman dijalankan ulang. Barcode contoh: **`DEMO-TRUCK-PATROL-01`**.
+```bash
+php artisan db:seed --class=DemoSeeder
+```
 
-Lima akun demo memakai kata sandi **`Demo12345!`**:
+Hanya jalan di `APP_ENV=local` atau `testing` dan tidak menghapus data yang sudah ada. Barcode contoh untuk pengecekan: `DEMO-TRUCK-PATROL-01`.
+
+Semua akun demo pakai password `Demo12345!`:
 
 | Role | Email |
 | --- | --- |
@@ -74,24 +67,20 @@ Lima akun demo memakai kata sandi **`Demo12345!`**:
 | Petugas Pemeriksaan | `demo.cek@tanggapequip.test` |
 | Pemohon | `demo.pemohon@tanggapequip.test` |
 
-Akun dan SKU demo memakai penanda `demo` / `DEMO-` agar mudah dibedakan dari data operasional. Jangan jalankan seeder demo pada server yang digunakan pengguna nyata.
+Jangan jalankan seeder demo di server production.
 
-## Catatan data
+## Catatan
 
-Setiap penempatan barang berada pada satu lokasi dan menunjuk satu master barang. Satu master dapat dipakai di beberapa lokasi, sedangkan saldo/jumlah tiap lokasi tetap independen. Pengguna dengan izin `items.manage` dan `stock.adjust` dapat mengisi stok awal saat menempatkan barang pada lokasi permintaan stok; jumlahnya otomatis tercatat sebagai mutasi. Tanpa izin `stock.adjust`, barang dibuat dengan saldo 0 dan stok dapat ditambah kemudian melalui halaman **Mutasi**. Tombol **Hapus dari lokasi** hanya menghilangkan penempatan itu; **Hapus master** memproses seluruh lokasinya dan memerlukan `items.delete-master` (Administrator bawaan). Data tanpa riwayat dihapus permanen, sedangkan data dengan riwayat diarsipkan agar pinjaman, permintaan, mutasi, dan pemeriksaan lama tetap dapat dibuka. Jumlah alat/stok harus 0 dan transaksi berjalan harus selesai sebelum penghapusan.
+- Kamera untuk scan hanya bisa dipakai lewat HTTPS atau `localhost`. Kalau akses dari HP, server harus pakai HTTPS. Scanner USB dan upload gambar tetap bisa dipakai tanpa kamera.
+- Barang atau lokasi yang sudah punya riwayat transaksi tidak dihapus permanen, tapi diarsipkan supaya data lama tetap bisa dibuka.
+- Pengeluaran stok dan serah terima alat dicek ulang di dalam transaksi database, jadi stok tidak bisa minus walaupun ada dua permintaan bersamaan.
+- Rate limit: login 5x per menit per email/IP, aksi tulis 30x per menit, halaman scan 120x per menit.
 
-Pada lokasi pengecekan, `items.quantity` adalah jumlah standar. Setiap hasil menyimpan salinan nama alat, SKU, jumlah standar, jumlah ditemukan, kondisi, catatan, petugas, dan waktu. Hasil tidak mengubah saldo stok atau jumlah standar. Dashboard menunjukkan lokasi pengecekan yang sudah atau belum diperiksa hari ini.
+## Struktur
 
-Setiap halaman katalog lokasi menyediakan satu tombol **Excel lokasi ini** untuk akun berizin `stock.export` (Administrator dan petugas operasional bawaan). Ekspor `.xlsx` mengikuti pencarian pada lokasi tersebut. Gudang pinjam memuat jumlah total dan tersedia, lokasi stok memuat saldo serta batas minimum, dan lokasi pengecekan memuat jumlah standar. Izin ekspor dapat diubah melalui **Role & akses**. Di halaman **Ubah barang**, akun dengan izin `stock.adjust` dapat mengubah angka stok dengan alasan wajib; selisih dicatat sebagai mutasi.
-
-Setiap pengajuan memuat satu jenis barang dan jumlah unit. Penolakan memerlukan alasan. Pengeluaran stok serta serah terima alat memeriksa ulang ketersediaan di dalam transaksi database sehingga dua permintaan bersamaan tidak mengurangi stok di bawah nol. Login dibatasi 5 percobaan per menit per email dan IP; aksi tulis dibatasi 30 per menit per pengguna.
-
-## Struktur utama
-
-- `app/Services/InventoryWorkflow.php`: aturan perubahan status, ketersediaan, dan mutasi stok.
-- `app/Services/InspectionWorkflow.php`: validasi daftar alat dan pencatatan hasil pengecekan.
-- `app/Http/Controllers/`: validasi, otorisasi, dan halaman.
-- `database/migrations/`: struktur MySQL.
-- `database/seeders/DatabaseSeeder.php`: izin dan role bawaan, serta akun admin awal dari `.env`.
-- `resources/views/`: Blade untuk dashboard, master lokasi, dan alur transaksi.
-- `resources/css/app.css`: tema operasi gudang di atas AdminLTE 4.
+- `app/Services/InventoryWorkflow.php` - logika status, ketersediaan dan mutasi stok
+- `app/Services/InspectionWorkflow.php` - logika pengecekan
+- `app/Http/Controllers/` - controller
+- `database/migrations/` - skema database
+- `database/seeders/` - role, izin, akun admin awal dan data demo
+- `resources/views/` - tampilan Blade
